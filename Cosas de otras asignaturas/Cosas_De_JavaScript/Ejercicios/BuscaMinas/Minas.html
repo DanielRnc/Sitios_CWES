@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function Mapa(filas,columnas,minas){
+            this.tablero = []
+            this.relenarTablero = ()=>{
+                for(let i=0; i<filas; i++){
+                    this.tablero[i]=[]
+                    for(let j=0;j<columnas;j++){
+                        this.tablero[i][j]="a";
+                    }
+                }
+                console.log(this.tablero)
+            }
+        }
+
+        for (let i=0 ; i<this.minas ; i++){
+            let a = parseInt(Math.random(this.filas))
+            let b = parseInt(Math.random()*this.columnas)
+            if(this.tablero[a][b]==""){
+                this.tablero[a][b]="M"
+            }
+        }
+    </script>
+</body>
+</html>
