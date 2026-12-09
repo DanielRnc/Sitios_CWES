@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function Carta(p,v){
+
+            function Baraja(){
+                this.cartas = []
+                this.crearBaraja = ()=>{
+                    for(let i=1 ; i<5 ; i++){
+                        for(let j=1 ; j<11 ; j++){
+                            this.cartas.push(new Carta(i,j))
+                        }
+                    }
+                }
+
+                this.crearBaraja()
+                this.toString = ()=> {
+                    for(let c of this.cartas){
+                        c.toString()
+                    }
+                }
+            }
+
+            Baraja1 = new Baraja();
+
+            if(p>0 && p<5){
+                this.palo=p
+            }else{
+                return null
+            }
+
+            if(v>0 && v<11){
+                this.valor=v
+            }else{
+                return null
+            }
+            
+            this.darValor = (p,v)=>{
+                if(p>0 && p<5){
+                    this.palo=p
+                }else{
+                    return null
+                }
+
+                if(p>0 && p<11){
+                    this.palo=p
+                }else{
+                    return null
+                }
+            }
+        }
+
+        this.darValor(p,v)
+
+        this.toString = ()=>{
+            let texto = ""
+            let palos = ["","Oros","Espadas","Bastos","Copas"]
+            let numeros = ["","As","2","3","4","5","6","7","Sota","Caballo","Rey"]
+            texto += numeros[this.valor]+" de "+palos[this.palo]
+            return texto
+        }
+
+        carta1 = new Carta(1,5)
+        console.log(carta1)
+    </script>
+</body>
+</html>

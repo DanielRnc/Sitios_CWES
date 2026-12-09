@@ -1,32 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Buscaminas</title>
 </head>
 <body>
     <script>
         function Mapa(filas,columnas,minas){
             this.tablero = []
-            this.relenarTablero = ()=>{
+
+            this.rellenarTablero = ()=>{
                 for(let i=0; i<filas; i++){
                     this.tablero[i]=[]
                     for(let j=0;j<columnas;j++){
-                        this.tablero[i][j]="a";
+                        this.tablero[i][j]=0
                     }
                 }
-                console.log(this.tablero)
+            }
+
+            this.ponerMinas = ()=>{
+                let puestas = 0
+                while(puestas<minas){
+                    let a = parseInt(Math.random()*filas)
+                    let b = parseInt(Math.random()*columnas)
+                    if(this.tablero[a][b]!="M"){
+                        this.tablero[a][b]="M"
+                        puestas++
+                    }
+                }
+            }
+
+            this.contarMinas = ()=>{
+                for(let i=0; i<filas; i++){
+                    for(let j=0;j<columnas;j++){
+                        if(this.tablero[i][j]!="M"){
+                            let cont = 0
+                            for(let x=i-1; x<=i+1; x++){
+                                for(let y=j-1; y<=j+1; y++){
+                                    if(x>=0 && x<filas && y>=0 && y<columnas && this.tablero[x][y]=="M"){
+                                        cont++
+                                    }
+                                }
+                            }
+                            this.tablero[i][j]=cont
+                        }
+                    }
+                }
+            }
+
+            this.dibujar = ()=>{
+                let html = "<table border='1'>"
+                for(let i=0; i<filas; i++){
+                    html += "<tr>"
+                    for(let j=0;j<columnas;j++){
+                        html += "<td>" + this.tablero[i][j] + "</td>"
+                    }
+                    html += "</tr>"
+                }
+                html += "</table>"
+                document.write(html)
             }
         }
 
-        for (let i=0 ; i<this.minas ; i++){
-            let a = parseInt(Math.random(this.filas))
-            let b = parseInt(Math.random()*this.columnas)
-            if(this.tablero[a][b]==""){
-                this.tablero[a][b]="M"
-            }
-        }
+        let mapa = new Mapa(8,8,10)
+        mapa.rellenarTablero()
+        mapa.ponerMinas()
+        mapa.contarMinas()
+        mapa.dibujar()
     </script>
 </body>
 </html>
