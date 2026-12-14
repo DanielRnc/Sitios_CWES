@@ -12,8 +12,12 @@
         <p><?= $error ?></p>
     <?php endforeach; ?>
 
-    <form method="post" operacion="index.php?operacion=login">
-        <p>Email: <input type="text" name="email" required></p>
+    <form method="post" action="index.php?operacion=login">
+        <p>Email: <input type="email" name="email" id="email" value="<?= htmlspecialchars($email) ?>" required></p>
+        <p><label>
+            <input type="checkbox" name="recordar" <?= $email !== '' ? 'checked' : '' ?>> 
+            Recordar email
+        </label></p>
         <p>Contraseña: <input type="password" name="password" required></p>
         <p><button type="submit">Entrar</button></p>
     </form>

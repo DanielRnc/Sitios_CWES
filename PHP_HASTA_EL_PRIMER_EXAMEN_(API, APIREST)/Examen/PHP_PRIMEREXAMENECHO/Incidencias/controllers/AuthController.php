@@ -52,10 +52,12 @@ class AuthController
      */
     public function login()
     {
-        $errores =[];
+        $errores = [];
+        $email = $_COOKIE[COOKIE_EMAIL] ?? '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $this->usuario->email = trim($_POST['email']);
+            $email = trim($_POST['email']);
+            $this->usuario->email = $email;
             $this->usuario->password = $_POST['password'];
 
             // El modelo comprueba la contraseña con password_verify
@@ -63,14 +65,23 @@ class AuthController
                 // Datos del usuario guardados en la sesión
                 $_SESSION['usuario_id'] = $this->usuario->id;
                 $_SESSION['usuario_nombre'] = $this->usuario->nombre;
+
+                // Recordar el email en una cookie si se marca la casilla
+                if (isset($_POST['recordar'])) {
+                    setcookie(COOKIE_EMAIL, $email, time() + COOKIE_DURACION, '/');
+                } else {
+                    setcookie(COOKIE_EMAIL, '', time() - 3600, '/');
+                }
+
                 header('Location: index.php?operacion=listar');
                 exit;
             }
             $errores[] = 'Email o contraseña incorrectos';
         }
-        
+
         require 'views/auth/login.php';
     }
+
      /**
      * destruye la sesison y luego vuelve al login
      */
@@ -80,6 +91,8 @@ class AuthController
         $_SESSION = [];
         // Destruye la sesión
         session_destroy();
+
+        setcookie(COOKIE_EMAIL, '', time() - 3600, '/');
 
         header('Location: index.php?operacion=login');
         exit;

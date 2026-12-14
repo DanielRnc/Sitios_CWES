@@ -1,73 +1,83 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Cartas</title>
 </head>
 <body>
     <script>
-        function Carta(p,v){
+        // ----- CARTA -----
+        function Carta(p, v){
+            this.palo = 0
+            this.valor = 0
 
-            function Baraja(){
+            this.darValor = (p, v)=>{
+                if(p > 0 && p < 5 && v > 0 && v < 11){
+                    this.palo = p
+                    this.valor = v
+                    return true
+                }
+                return false
+            }
+
+            this.toString = ()=>{
+                let palos = ["", "Oros", "Espadas", "Bastos", "Copas"]
+                let numeros = ["", "As", "2", "3", "4", "5", "6", "7", "Sota", "Caballo", "Rey"]
+                return numeros[this.valor] + " de " + palos[this.palo]
+            }
+
+            this.darValor(p, v)
+        }
+
+        // ----- BARAJA -----
+        function Baraja(){
+            this.cartas = []
+
+            this.crearBaraja = ()=>{
                 this.cartas = []
-                this.crearBaraja = ()=>{
-                    for(let i=1 ; i<5 ; i++){
-                        for(let j=1 ; j<11 ; j++){
-                            this.cartas.push(new Carta(i,j))
-                        }
-                    }
-                }
-
-                this.crearBaraja()
-                this.toString = ()=> {
-                    for(let c of this.cartas){
-                        c.toString()
+                for(let i = 1; i < 5; i++){
+                    for(let j = 1; j < 11; j++){
+                        this.cartas.push(new Carta(i, j))
                     }
                 }
             }
 
-            Baraja1 = new Baraja();
-
-            if(p>0 && p<5){
-                this.palo=p
-            }else{
-                return null
+            this.barajar = ()=>{
+                this.cartas.sort(() => Math.random() - 0.5)
             }
 
-            if(v>0 && v<11){
-                this.valor=v
-            }else{
-                return null
+            this.sacarCarta = ()=>{
+                return this.cartas.pop()
             }
-            
-            this.darValor = (p,v)=>{
-                if(p>0 && p<5){
-                    this.palo=p
-                }else{
-                    return null
+
+            this.toString = ()=>{
+                let texto = ""
+                for(let c of this.cartas){
+                    texto += c.toString() + "\n"
                 }
-
-                if(p>0 && p<11){
-                    this.palo=p
-                }else{
-                    return null
-                }
+                return texto
             }
+
+            this.crearBaraja()
         }
 
-        this.darValor(p,v)
+        // ----- PRUEBAS -----
+        let carta1 = new Carta(1, 5)
+        console.log("Carta 1: " + carta1.toString())
+        document.write("<p>Carta 1: " + carta1 + "</p>")
 
-        this.toString = ()=>{
-            let texto = ""
-            let palos = ["","Oros","Espadas","Bastos","Copas"]
-            let numeros = ["","As","2","3","4","5","6","7","Sota","Caballo","Rey"]
-            texto += numeros[this.valor]+" de "+palos[this.palo]
-            return texto
-        }
+        let baraja1 = new Baraja()
+        console.log("Baraja ordenada (" + baraja1.cartas.length + " cartas):\n" + baraja1.toString())
 
-        carta1 = new Carta(1,5)
-        console.log(carta1)
+        baraja1.barajar()
+        console.log("Baraja barajada:\n" + baraja1.toString())
+
+        let sacada = baraja1.sacarCarta()
+        console.log("Carta sacada: " + sacada)
+        document.write("<p>Carta sacada: " + sacada + "</p>")
+        document.write("<p>Quedan " + baraja1.cartas.length + " cartas</p>")
+        document.write("<pre>" + baraja1 + "</pre>")
     </script>
 </body>
 </html>

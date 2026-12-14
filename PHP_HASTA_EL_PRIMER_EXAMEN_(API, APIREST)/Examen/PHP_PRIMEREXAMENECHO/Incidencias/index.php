@@ -17,6 +17,7 @@ $db = (new Database())->getConexion();
 
 // lo que se va a pedir
 $action = $_GET['operacion'] ?? 'login';
+$id = (int) ($_GET['id'] ?? 0);
 
 switch ($action) {
     case 'registro':
@@ -58,9 +59,7 @@ switch ($action) {
         $controller = new IncidenciaController($db);
         $controller->reasignar();
         break;
-        /*
-        *no me da tiempo a terminar el reasignar
-        */
+        
     default:
         echo 'Página no encontrada';
         break;

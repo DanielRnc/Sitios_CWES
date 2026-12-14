@@ -1,0 +1,15 @@
+<?php
+    // CREAR (o midificar): antes de enviar cualquier HTML
+    setcookie('idioma', 'es', [
+        'expires'   => time() + 60 * 60 *24 *30, // caduca en 30 días
+        'path'      => '/',                      // válida en todo el sitio
+        'httponly'  => true,                     // JavaScript no puede leerla
+        'samesite'  => 'Lax',                    // no se envía desde otros sitios (CSRF)
+    ]);
+
+    // LEER: llega en la SIGUIENTE petición
+    $idioma = $_COOKIE['idioma'] ?? 'es';        // valor por defecto si no existe
+
+    // BORRAR: se vuelve a enviar con una fecha de caducidad pasada
+    setcookie('idioma', '', time() - 3600, '/');
+?>
